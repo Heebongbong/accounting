@@ -1,0 +1,30 @@
+[package]
+name = "chungwonmon"
+version = "0.1.0"
+edition = "2024"
+description = "카카오뱅크 거래내역으로 모임 회비·지출을 정리하고 결산하는 Windows 프로그램"
+license = "MIT"
+
+[features]
+# 로컬 전용 실데이터 검증 테스트(src/verify_tests.rs, 저장소 제외)
+private-verify = []
+
+[dependencies]
+calamine = "0.40.0"
+chrono = "0.4.46"
+eframe = "0.38.1"
+egui_extras = "0.38.1"
+msoffice-crypto = { version = "0.1.1", features = ["crypto-ops"] }
+regex = "1.13.2"
+rfd = "0.18.0"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+rust_xlsxwriter = "0.106.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

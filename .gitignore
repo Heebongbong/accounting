@@ -1,0 +1,28 @@
+# 빌드 결과물
+/target/
+
+# 로컬 전용 폴더 (설계 문서·목업·배포본 — 실제 데이터 포함)
+/docs/
+/mockup/
+/dist/
+
+# 실제 거래내역으로 하는 검증 테스트 (개인 데이터 포함)
+/src/verify_tests.rs
+
+# 회계 데이터·백업·원본 거래내역·결산 출력물 — 어떤 위치에 있어도 올리지 않는다
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backup/
+*.xlsx
+*.xls
+*.txt
+password*
+
+# 편집기·OS
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
